@@ -52,5 +52,8 @@ def get_dice_kb(b): return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboard
 def get_share_markup(user_id, win_amt):
     bot_link = f"https://t.me/{bot_state.get('bot_username', 'Vipclubcasinobot')}?start={user_id}"
     share_text = f"Strewth! Just bagged {win_amt} chips playing on the VIP Club bot! Come join the fun and snag a 1000 chips bonus instantly: {bot_link}"
-    share_url = f"https://t.me/share/url?url=&text={urllib.parse.quote(share_text)}"
+    
+    # ИСПРАВЛЕНО: Теперь весь текст правильно пакуется в параметр text, а пустой url= убран
+    share_url = f"https://t.me/share/url?text={urllib.parse.quote(share_text)}"
+    
     return InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="📤 Share Win with Mates", url=share_url)]])
